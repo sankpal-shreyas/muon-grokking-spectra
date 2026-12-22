@@ -1,0 +1,331 @@
+== sweep tune: 33 jobs
+[1/33] rc=0      5s  add_0.4_adamw__
+[2/33] rc=0      5s  add_0.4_spectral_ns_
+[3/33] rc=0      5s  add_0.4_spectral_power_0.0
+[4/33] rc=0      5s  add_0.4_spectral_power_0.25
+[5/33] rc=0      5s  add_0.4_spectral_power_0.5
+[6/33] rc=0      5s  add_0.4_spectral_power_0.75
+[7/33] rc=0      4s  add_0.4_spectral_power_1.0
+[8/33] rc=0    634s  add_0.4_spectral_power_-0.5
+[9/33] rc=0    633s  add_0.4_spectral_power_-1.0
+[10/33] rc=0      4s  add_0.4_spectral_random_
+[11/33] rc=0      4s  add_0.4_spectral_reversed_
+[12/33] rc=0    126s  add_0.4_adamw__
+[13/33] rc=0    168s  add_0.4_spectral_ns_
+[14/33] rc=0     72s  add_0.4_spectral_power_0.0
+[15/33] rc=0    150s  add_0.4_spectral_power_0.25
+[16/33] rc=0    247s  add_0.4_spectral_power_0.5
+[17/33] rc=0    223s  add_0.4_spectral_power_0.75
+[18/33] rc=0    182s  add_0.4_spectral_power_1.0
+[19/33] rc=0    247s  add_0.4_spectral_power_-0.5
+[20/33] rc=0    260s  add_0.4_spectral_power_-1.0
+[21/33] rc=0    204s  add_0.4_spectral_random_
+[22/33] rc=0    309s  add_0.4_spectral_reversed_
+[23/33] rc=0    341s  add_0.4_adamw__
+[24/33] rc=0    488s  add_0.4_spectral_ns_
+[25/33] rc=0    697s  add_0.4_spectral_power_0.0
+[26/33] rc=0    732s  add_0.4_spectral_power_0.25
+[27/33] rc=0    736s  add_0.4_spectral_power_0.5
+[28/33] rc=0    758s  add_0.4_spectral_power_0.75
+[29/33] rc=0    462s  add_0.4_spectral_power_1.0
+[30/33] rc=0    764s  add_0.4_spectral_power_-0.5
+[31/33] rc=0    760s  add_0.4_spectral_power_-1.0
+[32/33] rc=0    759s  add_0.4_spectral_random_
+[33/33] rc=0    732s  add_0.4_spectral_reversed_
+== sweep tune done in 5375s, 0 failed
+    label  wd    lr  auc_val  t_first  t_sust  final_val  grokked  n
+    adamw 0.1 0.001    0.113  10000.0 10000.0      0.158        0  2
+    adamw 0.1 0.003    0.131  10000.0 10000.0      0.311        0  2
+    adamw 0.1 0.010    0.451   8150.0  9575.0      0.977        2  2
+    adamw 0.1 0.030    0.680   4050.0  8150.0      1.000        2  2
+    adamw 0.1 0.100    0.264   3575.0 10000.0      0.085        2  2
+    adamw 1.0 0.001    0.682   4350.0  6850.0      1.000        2  2
+    adamw 1.0 0.003    0.770   3175.0  3175.0      1.000        2  2
+    adamw 1.0 0.010    0.920   1225.0  6525.0      1.000        2  2
+    adamw 1.0 0.030    0.608   5175.0  9650.0      0.547        1  2
+    adamw 1.0 0.100    0.099  10000.0 10000.0      0.060        0  2
+   power1 0.1 0.001    0.595  10000.0 10000.0      0.932        0  2
+   power1 0.1 0.003    0.804   3450.0  3450.0      0.993        2  2
+   power1 0.1 0.010    0.909   1525.0  1650.0      0.990        2  2
+   power1 0.1 0.030    0.008  10000.0 10000.0      0.019        0  2
+   power1 0.1 0.100    0.010  10000.0 10000.0      0.009        0  2
+   power1 1.0 0.001    0.822   3000.0  6000.0      1.000        2  2
+   power1 1.0 0.003    0.922   1225.0  6900.0      1.000        2  2
+   power1 1.0 0.010    0.934   1075.0  5725.0      1.000        2  2
+   power1 1.0 0.030    0.879   1550.0  9275.0      1.000        2  2
+   power1 1.0 0.100    0.011  10000.0 10000.0      0.013        0  2
+power0.75 0.1 0.001    0.514   9250.0  9975.0      0.962        2  2
+power0.75 0.1 0.003    0.737   3925.0  5900.0      0.976        2  2
+power0.75 0.1 0.010    0.909   1350.0  1425.0      0.989        2  2
+power0.75 0.1 0.030    0.078  10000.0 10000.0      0.316        0  2
+power0.75 0.1 0.100    0.010  10000.0 10000.0      0.011        0  2
+power0.75 1.0 0.001    0.795   2925.0  5900.0      1.000        2  2
+power0.75 1.0 0.003    0.855   1925.0  5525.0      1.000        2  2
+power0.75 1.0 0.010    0.911   1200.0  9475.0      1.000        2  2
+power0.75 1.0 0.030    0.917   1100.0  8375.0      1.000        2  2
+power0.75 1.0 0.100    0.015  10000.0 10000.0      0.035        0  2
+ power0.5 0.1 0.001    0.253  10000.0 10000.0      0.768        0  2
+ power0.5 0.1 0.003    0.665   5950.0  9225.0      0.969        2  2
+ power0.5 0.1 0.010    0.892   1475.0  1550.0      0.989        2  2
+ power0.5 0.1 0.030    0.953    600.0   600.0      0.985        2  2
+ power0.5 0.1 0.100    0.038  10000.0 10000.0      0.157        0  2
+ power0.5 1.0 0.001    0.688   3925.0  6975.0      0.965        2  2
+ power0.5 1.0 0.003    0.768   2825.0  7800.0      1.000        2  2
+ power0.5 1.0 0.010    0.865   1750.0  7900.0      1.000        2  2
+ power0.5 1.0 0.030    0.932   1100.0  8125.0      1.000        2  2
+ power0.5 1.0 0.100    0.821   1150.0  9950.0      0.822        2  2
+power0.25 0.1 0.001    0.143  10000.0 10000.0      0.498        0  2
+power0.25 0.1 0.003    0.576   5850.0 10000.0      0.904        2  2
+power0.25 0.1 0.010    0.886   1550.0  1700.0      0.987        2  2
+power0.25 0.1 0.030    0.950    575.0   650.0      0.982        2  2
+power0.25 0.1 0.100    0.107  10000.0 10000.0      0.209        0  2
+power0.25 1.0 0.001    0.522   5675.0  9300.0      1.000        2  2
+power0.25 1.0 0.003    0.742   3300.0  8600.0      1.000        2  2
+power0.25 1.0 0.010    0.865   1825.0  7600.0      1.000        2  2
+power0.25 1.0 0.030    0.921   1125.0  4150.0      1.000        2  2
+power0.25 1.0 0.100    0.964    800.0  1550.0      0.999        2  2
+   power0 0.1 0.001    0.130  10000.0 10000.0      0.217        0  2
+   power0 0.1 0.003    0.585  10000.0 10000.0      0.809        0  2
+   power0 0.1 0.010    0.828   8025.0 10000.0      0.918        2  2
+   power0 0.1 0.030    0.955    875.0  1000.0      0.984        2  2
+   power0 0.1 0.100    0.963    525.0   825.0      0.971        2  2
+   power0 1.0 0.001    0.627   6800.0  8825.0      0.973        2  2
+   power0 1.0 0.003    0.850   2850.0  8975.0      0.987        2  2
+   power0 1.0 0.010    0.950    750.0  8975.0      0.993        2  2
+   power0 1.0 0.030    0.967    400.0  9650.0      0.915        2  2
+   power0 1.0 0.100    0.989    200.0   200.0      0.999        2  2
+      ns5 0.1 0.001    0.065  10000.0 10000.0      0.154        0  2
+      ns5 0.1 0.003    0.455  10000.0 10000.0      0.822        0  2
+      ns5 0.1 0.010    0.855   2700.0  3925.0      0.979        2  2
+      ns5 0.1 0.030    0.946    650.0   800.0      0.985        2  2
+      ns5 0.1 0.100    0.967    375.0   500.0      0.987        2  2
+      ns5 1.0 0.001    0.174  10000.0 10000.0      0.704        0  2
+      ns5 1.0 0.003    0.549   6550.0  9875.0      0.979        2  2
+      ns5 1.0 0.010    0.825   2325.0  9700.0      0.963        2  2
+      ns5 1.0 0.030    0.903    925.0  9175.0      0.971        2  2
+      ns5 1.0 0.100    0.939    525.0  9625.0      0.952        2  2
+power-0.5 0.1 0.001    0.015  10000.0 10000.0      0.016        0  2
+power-0.5 0.1 0.003    0.367  10000.0 10000.0      0.733        0  2
+power-0.5 0.1 0.010    0.746   4225.0 10000.0      0.872        2  2
+power-0.5 0.1 0.030    0.744   3500.0 10000.0      0.835        2  2
+power-0.5 0.1 0.100    0.856  10000.0 10000.0      0.884        0  2
+power-0.5 1.0 0.001    0.042  10000.0 10000.0      0.132        0  2
+power-0.5 1.0 0.003    0.216  10000.0 10000.0      0.515        0  2
+power-0.5 1.0 0.010    0.315  10000.0 10000.0      0.394        0  2
+power-0.5 1.0 0.030    0.399  10000.0 10000.0      0.459        0  2
+power-0.5 1.0 0.100    0.277  10000.0 10000.0      0.329        0  2
+  power-1 0.1 0.001    0.004  10000.0 10000.0      0.003        0  2
+  power-1 0.1 0.003    0.017  10000.0 10000.0      0.086        0  2
+  power-1 0.1 0.010    0.285  10000.0 10000.0      0.613        0  2
+  power-1 0.1 0.030    0.450  10000.0 10000.0      0.730        0  2
+  power-1 0.1 0.100    0.398  10000.0 10000.0      0.406        0  2
+  power-1 1.0 0.001    0.005  10000.0 10000.0      0.006        0  2
+  power-1 1.0 0.003    0.001  10000.0 10000.0      0.001        0  2
+  power-1 1.0 0.010    0.002  10000.0 10000.0      0.001        0  2
+  power-1 1.0 0.030    0.005  10000.0 10000.0      0.006        0  2
+  power-1 1.0 0.100    0.009  10000.0 10000.0      0.008        0  2
+   random 0.1 0.001    0.152  10000.0 10000.0      0.286        0  2
+   random 0.1 0.003    0.541  10000.0 10000.0      0.835        0  2
+   random 0.1 0.010    0.806   9500.0  9975.0      0.940        2  2
+   random 0.1 0.030    0.950    800.0  1450.0      0.982        2  2
+   random 0.1 0.100    0.967    425.0   725.0      0.977        2  2
+   random 1.0 0.001    0.593   7825.0  9900.0      0.968        2  2
+   random 1.0 0.003    0.829   3025.0  9825.0      0.995        2  2
+   random 1.0 0.010    0.947    750.0  9350.0      0.991        2  2
+   random 1.0 0.030    0.976    350.0  4150.0      0.994        2  2
+   random 1.0 0.100    0.987    150.0  1525.0      0.997        2  2
+ reversed 0.1 0.001    0.003  10000.0 10000.0      0.003        0  2
+ reversed 0.1 0.003    0.017  10000.0 10000.0      0.079        0  2
+ reversed 0.1 0.010    0.290  10000.0 10000.0      0.004        0  2
+ reversed 0.1 0.030    0.183   6575.0 10000.0      0.007        1  2
+ reversed 0.1 0.100    0.354  10000.0 10000.0      0.287        0  2
+ reversed 1.0 0.001    0.004  10000.0 10000.0      0.009        0  2
+ reversed 1.0 0.003    0.008  10000.0 10000.0      0.009        0  2
+ reversed 1.0 0.010    0.009  10000.0 10000.0      0.009        0  2
+ reversed 1.0 0.030    0.009  10000.0 10000.0      0.009        0  2
+ reversed 1.0 0.100    0.007  10000.0 10000.0      0.008        0  2
+
+best: {
+ "adamw": {
+  "lr": 0.01,
+  "wd": 1.0,
+  "auc_val": 0.9196828481415287
+ },
+ "power1": {
+  "lr": 0.01,
+  "wd": 1.0,
+  "auc_val": 0.9339192036533496
+ },
+ "power0.75": {
+  "lr": 0.03,
+  "wd": 1.0,
+  "auc_val": 0.9169339071693685
+ },
+ "power0.5": {
+  "lr": 0.03,
+  "wd": 0.1,
+  "auc_val": 0.953306154422462
+ },
+ "power0.25": {
+  "lr": 0.1,
+  "wd": 1.0,
+  "auc_val": 0.9641468700882978
+ },
+ "power0": {
+  "lr": 0.1,
+  "wd": 1.0,
+  "auc_val": 0.9891592713072896
+ },
+ "ns5": {
+  "lr": 0.1,
+  "wd": 0.1,
+  "auc_val": 0.9670216025970877
+ },
+ "power-0.5": {
+  "lr": 0.1,
+  "wd": 0.1,
+  "auc_val": 0.8559009451046586
+ },
+ "power-1": {
+  "lr": 0.03,
+  "wd": 0.1,
+  "auc_val": 0.45012490563385654
+ },
+ "random": {
+  "lr": 0.1,
+  "wd": 1.0,
+  "auc_val": 0.9870074239000678
+ },
+ "reversed": {
+  "lr": 0.1,
+  "wd": 0.1,
+  "auc_val": 0.3543196266784798
+ }
+}
+== sweep main: 11 jobs
+[1/11] rc=0     93s  add_0.4_adamw__
+[2/11] rc=0    311s  add_0.4_spectral_ns_
+[3/11] rc=0    420s  add_0.4_spectral_power_0.0
+[4/11] rc=0    438s  add_0.4_spectral_power_0.25
+[5/11] rc=0    414s  add_0.4_spectral_power_0.5
+[6/11] rc=0    371s  add_0.4_spectral_power_0.75
+[7/11] rc=0    278s  add_0.4_spectral_power_1.0
+[8/11] rc=0    403s  add_0.4_spectral_power_-0.5
+[9/11] rc=0    413s  add_0.4_spectral_power_-1.0
+[10/11] rc=0    412s  add_0.4_spectral_random_
+[11/11] rc=0    366s  add_0.4_spectral_reversed_
+== sweep main done in 1984s, 0 failed
+== sweep wd_frac: 12 jobs
+[1/12] rc=0    400s  add_0.3_adamw__
+[2/12] rc=0    541s  add_0.3_spectral_ns_
+[3/12] rc=0    913s  add_0.3_spectral_power_0.0
+[4/12] rc=0    913s  add_0.3_spectral_power_0.5
+[5/12] rc=0    537s  add_0.3_spectral_power_1.0
+[6/12] rc=0    903s  add_0.3_spectral_random_
+[7/12] rc=0    642s  add_0.5_adamw__
+[8/12] rc=0    811s  add_0.5_spectral_ns_
+[9/12] rc=0   1240s  add_0.5_spectral_power_0.0
+[10/12] rc=0   1170s  add_0.5_spectral_power_0.5
+[11/12] rc=0    762s  add_0.5_spectral_power_1.0
+[12/12] rc=0    624s  add_0.5_spectral_random_
+== sweep wd_frac done in 4962s, 0 failed
+== sweep tasks: 18 jobs
+[1/18] rc=0    132s  sub_0.4_adamw__
+[2/18] rc=0    220s  sub_0.4_spectral_ns_
+[3/18] rc=0    278s  sub_0.4_spectral_power_0.0
+[4/18] rc=0    280s  sub_0.4_spectral_power_0.5
+[5/18] rc=0    208s  sub_0.4_spectral_power_1.0
+[6/18] rc=0    270s  sub_0.4_spectral_random_
+[7/18] rc=0    162s  mul_0.4_adamw__
+[9/18] rc=0    111s  mul_0.4_spectral_power_0.0
+[8/18] rc=0    224s  mul_0.4_spectral_ns_
+[10/18] rc=0    269s  mul_0.4_spectral_power_0.5
+[11/18] rc=0    197s  mul_0.4_spectral_power_1.0
+[13/18] rc=0     93s  div_0.4_adamw__
+[12/18] rc=0    279s  mul_0.4_spectral_random_
+[14/18] rc=0    232s  div_0.4_spectral_ns_
+[15/18] rc=0    239s  div_0.4_spectral_power_0.0
+[16/18] rc=0    289s  div_0.4_spectral_power_0.5
+[17/18] rc=0    197s  div_0.4_spectral_power_1.0
+[18/18] rc=0    195s  div_0.4_spectral_random_
+== sweep tasks done in 2001s, 0 failed
+== sweep long: 4 jobs
+[1/4] rc=0    750s  add_0.4_adamw__
+[2/4] rc=0   1047s  add_0.4_spectral_ns_
+[3/4] rc=0   1424s  add_0.4_spectral_power_0.0
+[4/4] rc=0   1270s  add_0.4_spectral_random_
+== sweep long done in 2317s, 0 failed
+C:\Projects\NYU\DL\Project3\grokmuon\plots.py:67: RuntimeWarning: Mean of empty slice
+  return grid, np.nanmean(M, 0), np.nanstd(M, 0)
+C:\Projects\NYU\DL\Project1\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Projects\NYU\DL\Project3\grokmuon\plots.py:67: RuntimeWarning: Mean of empty slice
+  return grid, np.nanmean(M, 0), np.nanstd(M, 0)
+C:\Projects\NYU\DL\Project1\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Projects\NYU\DL\Project3\grokmuon\plots.py:67: RuntimeWarning: Mean of empty slice
+  return grid, np.nanmean(M, 0), np.nanstd(M, 0)
+C:\Projects\NYU\DL\Project1\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Projects\NYU\DL\Project3\grokmuon\plots.py:67: RuntimeWarning: Mean of empty slice
+  return grid, np.nanmean(M, 0), np.nanstd(M, 0)
+C:\Projects\NYU\DL\Project1\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Projects\NYU\DL\Project3\scripts\make_figures.py:137: RuntimeWarning: Mean of empty slice
+  main_df["align_mean"] = [np.nanmean([a for a in h.get("alignment", []) if a is not None] or [np.nan])
+tune: figure + table
+optimizer   lr  wd  n  grokked  auc_test  auc_test_sd  late_test  late_test_sd  t_first  t_first_sd  t_sust  t_sust_sd  final_test_acc  max_drop  collapses  d_auc  d_auc_lo  d_auc_hi  p_auc  speedup_first  speedup_lo  speedup_hi  p_first  spec_at_grok  pnorm_at_grok  fourier_at_grok  fourier_ov_at_grok  fourier_final  fourier_ov_final  sc_final  align_mean  t_fit    delay
+    adamw 0.01 1.0  5        5     0.940        0.028      1.000         0.000    850.0     282.843  1220.0    621.088           1.000     0.083        0.0    NaN       NaN       NaN    NaN            NaN         NaN         NaN      NaN         7.405         44.131            0.543               0.924          0.953             0.996     0.003         NaN  100.0  750.000
+   power1 0.01 1.0  5        5     0.943        0.028      0.998         0.003    790.0     318.983  7370.0   2185.349           1.000     0.241        0.0  0.004    -0.007     0.014  0.382          1.106       0.887       1.380    0.273        12.102         71.568            0.404               0.903          0.955             0.993     0.200       1.000  230.0  560.000
+power0.75 0.03 1.0  5        5     0.938        0.010      0.998         0.001    940.0     124.499  5270.0   3715.945           0.999     0.087        0.0 -0.002    -0.038     0.034  0.884          0.875       0.632       1.211    0.316        14.938         82.229            0.381               0.861          0.947             0.989     0.526       0.995  150.0  800.000
+ power0.5 0.03 0.1  5        5     0.959        0.006      0.988         0.005    580.0      90.830   600.0    106.066           0.987     0.000        0.0  0.019    -0.014     0.052  0.182          1.422       1.053       1.922    0.031        15.289        167.327            0.326               0.872          0.963             0.983     0.998       0.936   50.0  530.000
+power0.25 0.10 1.0  5        5     0.968        0.002      0.998         0.002    660.0      41.833  5150.0   3439.295           0.999     0.205        0.2  0.028    -0.008     0.064  0.098          1.239       0.809       1.899    0.235         9.780         88.812            0.292               0.466          0.825             0.888     0.083       0.847   70.0  630.000
+   power0 0.10 1.0  5        5     0.989        0.000      0.998         0.001    200.0       0.000   200.0      0.000           0.998     0.000        0.0  0.049     0.014     0.084  0.017          4.083       2.782       5.991    0.001         3.084         84.277            0.201               0.201          0.192             0.189     0.006       0.542   50.0  150.000
+      ns5 0.10 0.1  5        5     0.963        0.004      0.979         0.005    460.0     114.018   760.0    352.491           0.976     0.005        0.0  0.023    -0.007     0.053  0.099          1.815       1.269       2.596    0.010        19.233        261.420            0.345               0.823          0.967             0.980     0.987       0.427  330.0   90.000
+power-0.5 0.10 0.1  5        2     0.863        0.007      0.896         0.023   9070.0    1276.519  9950.0    111.803           0.895     0.055        0.0 -0.077    -0.114    -0.040  0.004          0.091       0.058       0.142    0.000        34.608        534.555            0.635               0.524          0.649             0.495     0.558       0.052   50.0 7625.000
+  power-1 0.03 0.1  5        3     0.484        0.087      0.745         0.020   8860.0    1475.805 10000.0      0.000           0.765     0.144        0.0 -0.456    -0.576    -0.336  0.000          0.093       0.069       0.126    0.000        16.136        220.614            0.294               0.288          0.295             0.310     0.778       0.008  280.0 7833.333
+   random 0.10 1.0  5        5     0.987        0.000      0.996         0.001    160.0      22.361   160.0     22.361           0.996     0.000        0.0  0.048     0.013     0.082  0.018          5.140       3.540       7.462    0.000         3.347         74.729            0.205               0.206          0.201             0.200     0.005       0.440  100.0   60.000
+ reversed 0.10 0.1  5        0     0.341        0.007      0.277         0.017  10000.0       0.000 10000.0      0.000           0.274     0.000        0.0 -0.599    -0.640    -0.558  0.000          0.082       0.056       0.120    0.000           NaN            NaN              NaN                 NaN          0.400             0.217     0.000       0.007  150.0      NaN
+           acc_all_pairs  median_selectivity  frac_single_freq  n_freqs_used  eff_n_freqs
+optimizer                                                                                
+adamw              1.000               0.934             0.994           3.6        2.899
+power1             1.000               0.935             0.930           4.4        4.031
+power0.75          1.000               0.821             0.878           5.0        4.045
+power0.5           0.992               0.596             0.676           7.2        6.917
+power0.25          0.999               0.844             0.918           9.6        9.003
+power0             0.999               0.870             0.993          47.8       47.893
+ns5                0.984               0.233             0.148           7.4        7.051
+random             0.998               0.799             0.996          47.0       47.429
+power-0.5          0.937               0.105             0.137          13.6       13.717
+power-1            0.861               0.093             0.169           9.8       19.728
+reversed           0.479               0.147             0.056           3.6        5.602
+wrote figures/fourier.png
+wd_frac:
+           f=0.3\nwd=0  f=0.3\nwd=0.1  f=0.3\nwd=1  f=0.5\nwd=0  f=0.5\nwd=0.1  f=0.5\nwd=1
+label                                                                                     
+adamw         15000.0        10150.0       1550.0      15000.0         2950.0        450.0
+power1         6150.0         2650.0       1600.0        550.0          550.0        450.0
+power0.5       2500.0         1450.0       1650.0        450.0          350.0        750.0
+power0          850.0         1100.0        300.0        200.0          300.0        150.0
+ns5            1600.0         1150.0       1500.0        200.0          200.0        300.0
+random          900.0         1200.0        300.0        250.0          200.0        100.0
+tasks:
+ op          add     sub     mul     div
+label                                  
+adamw     700.0  1050.0  1400.0  1450.0
+power1    700.0  1600.0   800.0  1650.0
+power0.5  600.0   900.0   650.0   700.0
+power0    200.0   400.0   200.0   350.0
+ns5       450.0   700.0   300.0   500.0
+random    150.0   400.0   150.0   400.0
+long:
+              max_drop_after_grok  n_collapses  final_test_acc  grokked
+label  lr                                                             
+adamw  0.01                0.219        0.000           1.000      1.0
+       0.03                0.686        3.667           0.994      1.0
+power0 0.10                0.000        0.000           0.999      1.0
+       0.30                0.654        8.000           0.999      1.0
+ns5    0.10                0.002        0.000           0.982      1.0
+       0.30                0.000        0.000           0.014      0.0
+random 0.10                0.001        0.000           0.999      1.0
+       0.30                0.401        0.000           0.975      1.0

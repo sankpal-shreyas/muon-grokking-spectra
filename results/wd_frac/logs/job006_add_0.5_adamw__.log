@@ -1,0 +1,10 @@
+C:\Projects\NYU\DL\Project1\.venv\Scripts\python.exe -W ignore -m grokmuon.train --opt adamw --op add --train-frac 0.5 --seeds 10,11,12 --lrs 0.01 --wds 0,0.1,1 --max-steps 15000 --out-dir results/wd_frac
+[add_f0.5_adamw_lr0.01_wd0_s10] t_fit=100 t_grok=None sustained=None final_val=0.902 final_test=0.902 steps=15000
+[add_f0.5_adamw_lr0.01_wd0.1_s10] t_fit=100 t_grok=1950 sustained=9150 final_val=1.000 final_test=1.000 steps=15000
+[add_f0.5_adamw_lr0.01_wd1_s10] t_fit=100 t_grok=350 sustained=14750 final_val=1.000 final_test=1.000 steps=15000
+[add_f0.5_adamw_lr0.01_wd0_s11] t_fit=100 t_grok=None sustained=None final_val=0.784 final_test=0.782 steps=15000
+[add_f0.5_adamw_lr0.01_wd0.1_s11] t_fit=100 t_grok=2950 sustained=14400 final_val=1.000 final_test=1.000 steps=15000
+[add_f0.5_adamw_lr0.01_wd1_s11] t_fit=100 t_grok=450 sustained=8350 final_val=1.000 final_test=1.000 steps=15000
+[add_f0.5_adamw_lr0.01_wd0_s12] t_fit=100 t_grok=None sustained=None final_val=0.611 final_test=0.619 steps=15000
+[add_f0.5_adamw_lr0.01_wd0.1_s12] t_fit=100 t_grok=3250 sustained=12700 final_val=1.000 final_test=1.000 steps=15000
+[add_f0.5_adamw_lr0.01_wd1_s12] t_fit=100 t_grok=700 sustained=4400 final_val=1.000 final_test=1.000 steps=15000

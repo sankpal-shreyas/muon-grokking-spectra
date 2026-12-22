@@ -1,0 +1,10 @@
+C:\Projects\NYU\DL\Project1\.venv\Scripts\python.exe -W ignore -m grokmuon.train --opt spectral --mode random --op add --train-frac 0.3 --seeds 10,11,12 --lrs 0.1 --wds 0,0.1,1 --max-steps 15000 --out-dir results/wd_frac
+[add_f0.3_random_lr0.1_wd0_s10] t_fit=200 t_grok=950 sustained=1250 final_val=0.976 final_test=0.983 steps=15000
+[add_f0.3_random_lr0.1_wd0.1_s10] t_fit=400 t_grok=800 sustained=1300 final_val=0.978 final_test=0.971 steps=15000
+[add_f0.3_random_lr0.1_wd1_s10] t_fit=100 t_grok=250 sustained=250 final_val=0.979 final_test=0.977 steps=15000
+[add_f0.3_random_lr0.1_wd0_s11] t_fit=250 t_grok=750 sustained=1300 final_val=0.978 final_test=0.976 steps=15000
+[add_f0.3_random_lr0.1_wd0.1_s11] t_fit=250 t_grok=1200 sustained=14650 final_val=0.971 final_test=0.966 steps=15000
+[add_f0.3_random_lr0.1_wd1_s11] t_fit=100 t_grok=300 sustained=300 final_val=0.998 final_test=0.998 steps=15000
+[add_f0.3_random_lr0.1_wd0_s12] t_fit=250 t_grok=1050 sustained=1050 final_val=0.989 final_test=0.988 steps=15000
+[add_f0.3_random_lr0.1_wd0.1_s12] t_fit=500 t_grok=1300 sustained=2600 final_val=0.980 final_test=0.978 steps=15000
+[add_f0.3_random_lr0.1_wd1_s12] t_fit=100 t_grok=300 sustained=11050 final_val=0.998 final_test=0.997 steps=15000

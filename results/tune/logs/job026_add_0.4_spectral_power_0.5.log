@@ -1,0 +1,11 @@
+C:\Projects\NYU\DL\Project1\.venv\Scripts\python.exe -W ignore -m grokmuon.train --opt spectral --mode power --alpha 0.5 --op add --train-frac 0.4 --seeds 0,1 --lrs 0.001,0.003,0.01,0.03,0.1 --wds 0.1 --max-steps 10000 --out-dir results/tune
+[add_f0.4_power0.5_lr0.001_wd0.1_s0] t_fit=500 t_grok=None sustained=None final_val=0.802 final_test=0.809 steps=10000
+[add_f0.4_power0.5_lr0.003_wd0.1_s0] t_fit=250 t_grok=5550 sustained=8750 final_val=0.962 final_test=0.962 steps=10000
+[add_f0.4_power0.5_lr0.01_wd0.1_s0] t_fit=100 t_grok=1500 sustained=1500 final_val=0.989 final_test=0.991 steps=10000
+[add_f0.4_power0.5_lr0.03_wd0.1_s0] t_fit=50 t_grok=650 sustained=650 final_val=0.986 final_test=0.988 steps=10000
+[add_f0.4_power0.5_lr0.1_wd0.1_s0] t_fit=None t_grok=None sustained=None final_val=0.046 final_test=0.040 steps=10000
+[add_f0.4_power0.5_lr0.001_wd0.1_s1] t_fit=500 t_grok=None sustained=None final_val=0.735 final_test=0.750 steps=10000
+[add_f0.4_power0.5_lr0.003_wd0.1_s1] t_fit=250 t_grok=6350 sustained=9700 final_val=0.976 final_test=0.974 steps=10000
+[add_f0.4_power0.5_lr0.01_wd0.1_s1] t_fit=100 t_grok=1450 sustained=1600 final_val=0.989 final_test=0.988 steps=10000
+[add_f0.4_power0.5_lr0.03_wd0.1_s1] t_fit=50 t_grok=550 sustained=550 final_val=0.983 final_test=0.988 steps=10000
+[add_f0.4_power0.5_lr0.1_wd0.1_s1] t_fit=None t_grok=None sustained=None final_val=0.268 final_test=0.271 steps=10000

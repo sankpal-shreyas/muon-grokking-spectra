@@ -1,0 +1,8 @@
+== sweep edge: 6 jobs
+[1/6] rc=0    337s  add_0.4_spectral_ns_
+[3/6] rc=0    355s  add_0.4_spectral_power_0.25
+[2/6] rc=0    359s  add_0.4_spectral_power_0.0
+[4/6] rc=0    423s  add_0.4_spectral_power_-0.5
+[5/6] rc=0    417s  add_0.4_spectral_random_
+[6/6] rc=0    415s  add_0.4_spectral_reversed_
+== sweep edge done in 774s, 0 failed

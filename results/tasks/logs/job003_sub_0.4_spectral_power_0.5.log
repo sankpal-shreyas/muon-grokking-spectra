@@ -1,0 +1,4 @@
+C:\Projects\NYU\DL\Project1\.venv\Scripts\python.exe -W ignore -m grokmuon.train --opt spectral --mode power --alpha 0.5 --op sub --train-frac 0.4 --seeds 10,11,12 --lrs 0.03 --wds 0.1 --max-steps 10000 --out-dir results/tasks
+[sub_f0.4_power0.5_lr0.03_wd0.1_s10] t_fit=600 t_grok=1000 sustained=1000 final_val=0.995 final_test=0.997 steps=10000
+[sub_f0.4_power0.5_lr0.03_wd0.1_s11] t_fit=50 t_grok=900 sustained=1000 final_val=0.994 final_test=0.996 steps=10000
+[sub_f0.4_power0.5_lr0.03_wd0.1_s12] t_fit=650 t_grok=850 sustained=850 final_val=0.993 final_test=0.993 steps=10000
