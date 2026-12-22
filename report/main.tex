@@ -1,0 +1,548 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{2pt}
+
+\title{\vspace{-1.5em}What Makes Muon Grok Faster?\\
+\large Orthogonalisation versus spectral shape on modular arithmetic}
+\author{%
+  Shreyas Sankpal (sss10093)\\
+  Deep Learning, Fall 2026, Project 3\\
+  \small Code: \url{https://github.com/sankpal-shreyas/muon-grokking-spectra}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+Muon \citep{jordan2024muon} is now a common alternative to AdamW for training
+transformers \citep{liu2025muonscalable}. For each weight matrix it takes the momentum
+update $G=USV^\top$ and replaces it with the polar factor $UV^\top$. The singular vectors
+are kept and every singular value is set to one, so the update has a \emph{flat
+spectrum}. Recent papers disagree about whether the flat spectrum is important. On
+modular arithmetic, small transformers trained with Muon \emph{grok} (generalise long
+after they have memorised the training set \citep{power2022grokking}) earlier than with
+AdamW \citep{tveit2025muon}, and \citet{wang2026active} attributes this to the
+orthogonalisation itself. On GPT-2, however, \citet{shumaylov2026muon} report that
+replacing the singular values with random noise, or even inverting them, works about as
+well as Muon. They conclude that Muon's particular geometry is not the reason it works.
+
+\paragraph{Research question.} \emph{Is the flat spectrum of Muon's update the reason
+grokking is fast, or would any spectral map that discards the gradient's singular values
+work as well?} To answer this I use a one-parameter family of optimisers,
+$D=U\operatorname{diag}(S^\alpha)V^\top$. Setting $\alpha=1$ gives the raw gradient
+direction, $\alpha=0$ gives exact orthogonalisation and $\alpha=-1$ gives the inverted
+spectrum. I add two controls, a random spectrum and a reversed spectrum. All updates are
+rescaled to the same RMS, so the variants differ only in the direction of the step. Each
+variant has its own tuned learning rate and weight decay.
+
+\paragraph{Findings.} I trained more than 470 models (one-layer transformers, $p=97$),
+using five fresh seeds per comparison and a held-out test split.
+\begin{enumerate}
+  \item A flatter spectrum makes grokking faster, but the spectrum does not have to be
+  exactly flat. Exact orthogonalisation first reaches 95\% test accuracy $4.1\times$
+  sooner than tuned AdamW. A random spectrum, which is flat only in expectation, is
+  $5.1\times$ faster. Normalised SGD with momentum ($\alpha=1$) is no faster than AdamW.
+  \item Spectra that give weak gradient directions larger steps are harmful. With
+  $\alpha=-0.5$, grokking is $1.7\times$ slower than with AdamW. The inverted
+  ($\alpha=-1$) and reversed spectra make the update nearly orthogonal to the gradient and
+  do not generalise. This differs from the GPT-2 results of \citet{shumaylov2026muon}.
+  \item Flat updates learn all Fourier frequencies at the same time. AdamW and exact Muon
+  both produce single-frequency neurons. AdamW uses about 3 frequencies, while exact Muon
+  and the random spectrum use all 48. These networks generalise almost as soon as they
+  fit the training set, with a spectral norm about $2.4\times$ lower.
+  \item The spectral optimisers grok without weight decay, which AdamW does not do within
+  the step budget. The ranking of the optimisers stays the same for both data fractions and for
+  subtraction, multiplication and division.
+  \item The flat-spectrum solutions end slightly below 100\% accuracy, and Muon's
+  practical Newton--Schulz iteration levels off at 97.6\%.
+\end{enumerate}
+
+%==============================================================================
+\section{Related work}
+%==============================================================================
+\paragraph{Grokking.}
+\citet{power2022grokking} found that small transformers trained on modular arithmetic
+memorise the training set first and generalise much later. \citet{nanda2023progress}
+reverse-engineered the generalising solution for modular addition. Each residue is
+embedded through $\cos(2\pi k a/p)$ and $\sin(2\pi k a/p)$ for a few \emph{key
+frequencies} $k$, and the network combines them using trigonometric identities. The
+Fourier sparsity of the embedding rises before test accuracy does, so it can be used to
+track progress. \citet{liu2023omnigrok} and \citet{varma2023circuit} relate grokking to the
+weight norm. In their account, weight decay slowly moves the network from a memorising
+solution with a large norm to a generalising solution with a smaller norm.
+\citet{prieto2025grokking} show that without regularisation, float32 cross-entropy
+eventually reaches \emph{Softmax Collapse}, where the loss of confidently classified
+examples rounds to exactly zero. Before that point the gradient mostly scales up the
+logits, which they call na\"ive loss minimisation.
+
+\paragraph{Muon and spectral optimisers.}
+Muon \citep{jordan2024muon} replaces the momentum update $G=USV^\top$ of each hidden weight
+matrix with an approximation of its polar factor $UV^\top$, computed with a few
+Newton--Schulz iterations. \citet{bernstein2024oldoptimizer} interpret this as steepest
+descent under the spectral norm. \citet{liu2025muonscalable} scale Muon to LLM training and
+match its update RMS to that of AdamW. \citet{shumaylov2026muon} question how much this
+geometry matters. On GPT-2, an optimiser that replaces the singular values with noise
+(\emph{Kaon}) performs on par with Muon, and so do Schatten-norm variants, including one
+with an inverted spectrum ($S\mapsto S^{-1}$). The authors attribute this to the step size
+being close to optimal.
+
+\paragraph{Muon and grokking.}
+\citet{tveit2025muon} report that Muon lowers the mean grokking epoch compared with AdamW.
+\citet{wang2026active} ablates Muon on modular addition ($p{=}97$, 40\% training data, a
+one-layer transformer). Orthogonalisation alone reproduces the speed-up and
+spectral-norm scaling alone does not. Orthogonalising optimisers also generalise at about
+$3\times$ lower spectral norm. \citet{janati2026collapse} show that grokked solutions
+found by Muon can collapse later in training. These papers do not test whether the
+speed-up needs the flat spectrum of $UV^\top$ in particular, or whether other spectra grok
+just as fast, including the random and inverted spectra that worked for
+\citet{shumaylov2026muon}. This project tests that.
+
+%==============================================================================
+\section{Method}
+%==============================================================================
+\paragraph{Task and data.}
+The models are trained on $c = a \circ b \bmod p$ with $p=97$. The input tokens are $[a, b, =]$ and the
+label $c$ is read at the last position. The operation $\circ$ is addition unless stated
+otherwise, and subtraction, multiplication and division are used as additional tasks. All $p^2$ pairs are
+shuffled with the run's seed. A fraction $f$ of them (0.4 by default) forms the training
+set. The rest is split evenly into a validation set, used only to select learning rates,
+and a test set, used for every reported number. Training is full-batch.
+
+\paragraph{Model.}
+The model is a one-layer transformer as in \citet{nanda2023progress}, with $d_\text{model}=128$,
+4 heads, a ReLU MLP of width 512, learned positional embeddings, residual connections, no
+LayerNorm and an untied unembedding. It has 222{,}592 parameters, 196{,}608 of them in the
+six hidden matrices. Because only the last position is read out, the queries, the attention
+output and the MLP are computed only at that position. This gives exactly the same output
+with about half the FLOPs, and a test in \texttt{tests/} checks it against a full forward
+pass.
+
+\paragraph{A one-parameter family of spectral optimisers.}
+For each of the six hidden matrices ($W_Q$, $W_K$, $W_V$, $W_O$, $W_\text{in}$, $W_\text{out}$)
+I keep Muon's Nesterov momentum ($\beta=0.95$) and replace its orthogonalisation step with
+\begin{equation}
+  D = U\,f(S)\,V^\top, \qquad
+  W \leftarrow (1-\eta\lambda)\,W \;-\; \eta\,\rho\,\frac{D}{\operatorname{rms}(D)},
+  \label{eq:update}
+\end{equation}
+where $USV^\top$ is the thin SVD of the momentum update, $\eta$ is the learning rate,
+$\lambda$ the weight decay and $\rho = 0.2$ the update RMS used by
+\citet{liu2025muonscalable}. Only the spectral map $f$ changes between variants:
+\begin{itemize}
+  \item $f(s)=s^\alpha$. With $\alpha=1$ this is normalised SGD with momentum, which
+        follows the raw gradient direction. With $\alpha=0$ it is exact orthogonalisation
+        (exact Muon). Values $0<\alpha<1$ lie in between, and $\alpha<0$ inverts the
+        spectrum. $\alpha=-1$ is the inverted spectrum of \citet{shumaylov2026muon}; for
+        $\alpha<0$ the singular values are floored at $10^{-3}\max_i s_i$.
+  \item \emph{NS-5}: Muon's quintic Newton--Schulz iteration \citep{jordan2024muon}.
+  \item \emph{Random}: $f(s_i)=r_i$ with $r_i\sim\mathcal{U}(0,1)$ drawn fresh at every
+        step, similar to Kaon.
+  \item \emph{Reversed}: $f(s_i)=s_{n+1-i}$. The singular values are kept but assigned in
+        reverse order, so the strongest gradient direction receives the smallest step.
+        This is an adversarial control.
+\end{itemize}
+Since every update is rescaled to the same RMS, the variants take steps of the same size
+and differ only in direction. In every variant the embeddings, unembedding and biases are
+trained with AdamW ($\beta=(0.9,0.98)$, learning rate $10^{-3}$). The AdamW baseline also
+uses AdamW for the hidden matrices. Weight decay is decoupled and applied to all parameters
+($\lambda=1$ by default). The SVDs are computed from a float64 eigendecomposition of the Gram
+matrix, batched across matrices.
+
+\paragraph{Fair comparison protocol.}
+(i)~For each optimiser I tune the learning rate of the hidden matrices and the weight
+decay over $\eta\in\{10^{-3}, 3{\cdot}10^{-3}, 10^{-2}, 3{\cdot}10^{-2}, 10^{-1}\}\times
+\lambda\in\{1, 0.1\}$ on two \emph{tuning seeds}, and pick the setting with the highest
+median time-averaged validation accuracy (defined below). When the best rate was the
+largest one, I also tried $0.3$.
+(ii)~All reported results use five fresh seeds and the held-out test set.
+(iii)~A seed fixes both the initialisation and the data split, so a given seed starts from
+the same point under every optimiser and the comparisons are paired.
+(iv)~All variants use the same architecture, data, step budget and update size.
+
+\paragraph{Metrics.}
+The main metric is \emph{time-averaged accuracy}, the area under the accuracy curve over
+the step budget divided by its length. A run scores well only if it generalises early and
+then stays generalised. Following \citet{wang2026active}, I also report the
+\emph{first-crossing} step (the first step with accuracy $\ge 0.95$) and the
+\emph{sustained} grokking step (the first step after which accuracy stays at or above
+$0.95$ for the rest of the run). Runs that never grok are censored at the budget. Neither of
+these two is used for tuning. First-crossing ignores whether the solution survives, and for
+a run that hovers near 95\% the sustained step is decided by its last random dip. I also
+log the Fourier sparsity of the token embedding (the share of non-constant energy in the 8
+strongest frequencies, about $0.17$ at initialisation), the mean spectral norm of the
+hidden matrices, the mean logit margin, the fraction of training examples in Softmax
+Collapse, and the cosine between the applied direction $D$ and the raw momentum update.
+
+\paragraph{Implementation.}
+All runs of one configuration (seeds $\times$ learning rates $\times$ weight decays) are
+trained together as one batched ensemble on a single laptop RTX~5080 GPU (16\,GB). Members
+share no parameters or data. The 473 runs took about 5.5 hours of wall-clock time
+(Appendix~\ref{app:tuning}).
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/grokking_curves.png}
+  \vspace{-0.6em}
+  \caption{\textbf{Grokking curves} on modular addition (5 fresh seeds, mean\,$\pm$\,sd),
+  each optimiser at its tuned $(\eta,\lambda)$. All optimisers fit the training set within
+  a few hundred steps. The flat-spectrum optimisers (exact Muon, random spectrum)
+  generalise almost immediately afterwards, while AdamW and normalised SGD-M take about 700
+  more steps. Runs that stopped early are carried forward at their final value.}
+  \label{fig:curves}
+  \vspace{-0.5em}
+\end{figure}
+
+\paragraph{Baseline and reproduction.}
+All optimisers memorise the training set quickly (Fig.~\ref{fig:curves}), and
+generalisation comes later, which is the grokking pattern. Tuned AdamW first reaches 95\%
+test accuracy after $850\pm283$ steps and settles at 100\%. With the untuned learning rate
+of $10^{-3}$ used by \citet{wang2026active}, the AdamW baseline first crosses 95\% at steps 2100 and
+6600 on the two tuning seeds, consistent with their $2372\pm360$. Two claims from prior
+work are reproduced. Muon (NS-5) groks faster than AdamW, by $1.8\times$ in first-crossing step
+(95\% CI $[1.3, 2.6]$, paired $p=0.01$; Table~\ref{tab:main}). Exact orthogonalisation
+groks at a much lower spectral norm than AdamW (3.1 vs.\ 7.4), close to the factor of about
+3 reported by \citet{wang2026active}.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Effect of the spectral map} (modular addition, 5 fresh seeds, test
+  split, mean\,$\pm$\,sd). $\eta,\lambda$: tuned learning rate and weight decay of the
+  hidden matrices. Speed-up: geometric mean of the paired ratio of AdamW's first-crossing
+  step to the optimiser's, with 95\% CI; $^{*}$: paired $t$-test $p<0.05$ against AdamW (in
+  either direction). Superscript $k/5$: only $k$ of 5 runs ever reached 95\% (the others
+  are censored at the 10k-step budget). Spectral norm: mean $\|W\|_2$ of the hidden
+  matrices at the first validation crossing. Effective \#freq.: number of Fourier
+  frequencies used by the MLP neurons (Sec.~\ref{sec:mechanism}); ``none'': fewer than half
+  of the neurons are single-frequency.}
+  \label{tab:main}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\linewidth}{!}{\input{table_main.tex}}
+  \vspace{-0.5em}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/alpha_sweep.png}
+  \vspace{-1.4em}
+  \caption{\textbf{Spectral exponent sweep.} Each dot is a seed, and the blue line joins
+  the means of the $U\operatorname{diag}(S^\alpha)V^\top$ family, from the raw gradient
+  direction ($\alpha=1$, left) through exact orthogonalisation ($\alpha=0$) to inverted
+  spectra ($\alpha<0$). Right of the break: Muon's Newton--Schulz iteration, random and
+  reversed spectra (mean\,$\pm$\,sd). Grey dashed line and band: AdamW (mean\,$\pm$\,sd).
+  (a)~Steps until the test accuracy first reaches 95\% (log scale; runs that never do are
+  plotted at the 10k budget). (b)~Mean test accuracy over the last 2k steps. (c)~Test
+  accuracy averaged over the whole run.}
+  \label{fig:alpha}
+  \vspace{-0.6em}
+\end{figure}
+
+\paragraph{Effect of the spectral map.}
+Fig.~\ref{fig:alpha} and Table~\ref{tab:main} give the main results.
+\begin{itemize}
+  \item Flattening the spectrum speeds up grokking. Going from $\alpha=1$ to $\alpha=0$
+  raises the time-averaged test accuracy from $0.943$ to $0.989$ and lowers the
+  first-crossing step from 790 to 200. Normalised SGD-M ($\alpha=1$) is statistically
+  indistinguishable from AdamW, while exact orthogonalisation is $4.1\times$ faster
+  ($[2.8, 6.0]$, $p=0.001$). Most of the gain comes at $\alpha=0$ itself:
+  $\alpha\in\{0.75, 0.5, 0.25\}$ are only $0.9$--$1.4\times$ faster than AdamW.
+  \item A random spectrum does as well as the flat one. With the singular values replaced
+  by fresh uniform noise, grokking is $5.1\times$ faster than with AdamW ($[3.5, 7.5]$) and
+  the time-averaged accuracy is $0.987$. This agrees with \citet{shumaylov2026muon} that
+  the exact geometry of $UV^\top$ is not needed.
+  \item Inverted and reversed spectra slow training down or break it. With $\alpha=-0.5$
+  the model still generalises, but it first crosses 95\% $1.7\times$ later than AdamW
+  ($1420$ vs.\ $850$ steps, $p=0.04$) and ends at $97.3\%$. With $\alpha=-1$, only 3 of 5
+  runs ever reach 95\%. The reversed spectrum uses the same singular values assigned to the
+  opposite directions. It never generalises and does not even fit the training set
+  ($0.341$). On this point the results here differ from \citet{shumaylov2026muon}, since an
+  inverted spectrum does not work as well for grokking.
+  \item Muon's practical Newton--Schulz iteration falls in between ($1.8\times$, $0.963$).
+  It is faster than AdamW and slower than exact orthogonalisation, and it levels off at
+  $97.6\%$ final accuracy (discussed below).
+\end{itemize}
+One property explains this ordering. A random spectrum is flat in expectation, so, as with
+$\alpha=0$, the step along each singular direction does not depend on how strong the
+gradient is in that direction. When the step grows with the singular value ($\alpha>0$),
+grokking is slower; AdamW's sign-like update does not flatten the spectrum either. When the
+step shrinks with the singular value, grokking is slower still ($\alpha=-0.5$) or fails
+($\alpha=-1$, reversed). The cosine between the applied update and the momentum shows why.
+Averaged over training it is $0.008$ for $\alpha=-1$, $0.007$ for the reversed spectrum and
+$0.07$ for $\alpha=-0.5$. These updates are almost orthogonal to the descent direction, so
+the loss barely goes down. Flat and random spectra keep a cosine of $0.4$--$0.55$
+(Fig.~\ref{fig:mech}d).
+
+\subsection{Fourier analysis of the learned solutions}
+\label{sec:mechanism}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fourier.png}
+  \vspace{-1.6em}
+  \caption{\textbf{Fourier analysis of the MLP neurons.} (a) Effective number of
+  frequencies used by the single-frequency MLP neurons ($\exp$ of the entropy of the
+  activation-energy-weighted distribution of neurons over frequencies; dots are seeds).
+  Hatched bars: fewer than half of the neurons are single-frequency. (b) Number of
+  single-frequency neurons per frequency for one seed. AdamW concentrates on four
+  frequencies, while exact Muon spreads evenly over all 48. (c) Activation of one neuron
+  over the $(a,b)$ grid. Both are periodic single-frequency neurons.}
+  \label{fig:fourier}
+  \vspace{-0.6em}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/mechanism.png}
+  \vspace{-1.6em}
+  \caption{\textbf{Training dynamics} (main study, mean\,$\pm$\,sd over 5 seeds). (a, b)
+  Share of the Fourier energy of the embedding and of the OV circuit $EW_VW_O$ held by the
+  8 strongest frequencies; a uniform spread over 48 frequencies gives $8/48\approx0.17$.
+  (c) Mean spectral norm of the hidden matrices. (d) Cosine between the applied update and
+  the momentum (identically 1 for $\alpha=1$).}
+  \label{fig:mech}
+  \vspace{-0.6em}
+\end{figure}
+
+\citet{nanda2023progress} showed that a grokked network represents the residues with a few
+key frequencies. Tracking this structure in the embedding gave results that were at
+first hard to interpret (Fig.~\ref{fig:mech}a,b). For AdamW, $\alpha=1$ and NS-5, the top 8
+frequencies end up with more than 95\% of the energy of both the embedding and the OV
+circuit. For exact Muon and the random spectrum the share stays at its initial value of
+about $0.2$, even though these networks reach 99.8\% test accuracy. I therefore looked at
+individual neurons. For each MLP neuron I take the 2-D Fourier transform of its activation
+over all $p^2$ inputs and measure the fraction of energy on the cross $\{0,\pm k\}^2$ of its
+best frequency $k$. Neurons of the kind described by Nanda et al.\ score close to 1. Every
+optimiser that generalises with $\lambda=1$ produces such single-frequency neurons (median
+selectivity $0.80$--$0.93$). What differs is the number of frequencies they use
+(Fig.~\ref{fig:fourier}): $2.9$ for AdamW, $4.0$ for $\alpha=1$, $6.9$ for $\alpha=0.5$ and
+$9.0$ for $\alpha=0.25$, compared with $47.9$ for exact Muon and $47.4$ for the random
+spectrum, that is, all $\lfloor p/2\rfloor=48$ frequencies. The Muon-style optimisers
+therefore learn the same Fourier algorithm, but implement it with many more frequencies.
+
+This agrees with how the optimisers move through parameter space. Modular addition splits
+into 48 independent frequency channels, and any one of them is enough to solve the task.
+Gradient-like updates ($\alpha>0$) move fastest along the strongest singular directions.
+The frequencies that start with an advantage grow fastest, and a sparse circuit appears
+after a delay. A flat update, or a random one that is flat in expectation, gives every
+direction the same step. All channels are then learned in parallel, and the network
+generalises as soon as it fits the training set. The delay between fitting and first
+crossing drops from 750 steps for AdamW to 150 for exact Muon and 60 for the random
+spectrum. Using all 48 channels also keeps the largest singular value small. When they
+grok, the hidden matrices of exact Muon and the random spectrum have a spectral norm of
+about 3, compared with 7.4 for AdamW and 12--15 for $\alpha\in[0.75,1]$
+(Fig.~\ref{fig:mech}c). Their total parameter norm is larger than AdamW's, though (84 vs.\
+44). This matches the implicit bias expected from steepest descent under the spectral norm
+\citep{bernstein2024oldoptimizer}, which favours solutions with a small spectral norm even
+when their Frobenius norm is large.
+
+\subsection{Weight decay and training-set size}
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=4.3cm]{../figures/wd_frac.png}\hfill
+  \includegraphics[height=4.3cm]{../figures/tasks.png}
+  \vspace{-0.8em}
+  \caption{\textbf{Median first step at 95\% test accuracy} (3 fresh seeds per cell; darker
+  is slower; ``never'' means not within the budget). (a) Training fraction $f$ $\times$
+  weight decay $\lambda$, at each optimiser's tuned learning rate (15k-step budget).
+  (b) Other modular operations at the tuned $(\eta,\lambda)$ (10k-step budget; ``add'' is
+  taken from the main study with the same seeds).}
+  \label{fig:wdfrac}
+  \vspace{-0.6em}
+\end{figure}
+
+Fig.~\ref{fig:wdfrac}a varies the two quantities that control grokking in earlier work
+\citep{power2022grokking,liu2023omnigrok}. Without weight decay, AdamW does not grok within
+15k steps. Its final test accuracy is $8.6\%$ at $f=0.3$ and $77\%$ at $f=0.5$, as
+\citet{prieto2025grokking} would predict. With $\lambda=0.1$ it needs 10.2k steps at
+$f=0.3$ and 3.0k at $f=0.5$. All spectral optimisers grok without weight decay. Exact Muon
+needs 850 steps at $f=0.3$ and 200 at $f=0.5$, the random spectrum 900 and 250, NS-5 1.6k
+and 200, and normalised SGD-M 6.2k and 550. A possible explanation is that their update
+size is fixed. According to Prieto et al., AdamW stalls because it keeps following the
+na\"ive loss minimisation direction while the logits grow. A fixed-size update cannot speed
+up along that direction, so these optimisers keep making progress in all directions. With
+less data every optimiser is slower, but the ranking (exact Muon $\approx$ random $<$ NS-5
+$<$ $\alpha=0.5$ $<$ $\alpha=1$ $\approx$ AdamW) holds in all six settings. The one
+exception is that $\alpha=0.5$ falls behind AdamW at $\lambda=1$, which is away from its
+tuned value of $0.1$. The ranking is also the same for subtraction, multiplication and
+division (Fig.~\ref{fig:wdfrac}b). Exact Muon first crosses 95\% after 200--400 steps on
+every operation, and AdamW after 700--1450.
+
+\subsection{Failure cases and limitations of the fast optimisers}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/stability.png}
+  \vspace{-1.6em}
+  \caption{\textbf{Post-grokking stability over 30k steps} without early stopping (3 fresh
+  seeds; validation accuracy of every run). Dashed: tuned learning rate; solid: $3\times$
+  the tuned rate. At the tuned rate, exact Muon and the random spectrum stay generalised
+  more reliably than AdamW. At $3\times$ the tuned rate every optimiser becomes fragile, and
+  NS-5 does not train at all.}
+  \label{fig:stability}
+  \vspace{-0.6em}
+\end{figure}
+
+\paragraph{Long-run stability.} Grokked solutions can collapse later in training
+\citep{janati2026collapse}. I trained the four main optimisers for 30k steps without early
+stopping, at the tuned learning rate and at $3\times$ that rate (Fig.~\ref{fig:stability}).
+At the tuned rate, the flat-spectrum optimisers are the more stable ones. After they first
+grok, the validation accuracy of exact Muon never drops below $97\%$ and that of the random
+spectrum never below $94\%$. AdamW dips to $59$--$81\%$ before recovering. At $3\times$ the
+tuned rate, every optimiser has problems. AdamW collapses repeatedly, down to $2\%$ with up
+to 9 separate drops below $50\%$. Exact Muon still groks after only 100 steps, but then
+oscillates strongly, with 5--10 drops below $50\%$ and a late accuracy of $0.97$. The random
+spectrum falls to $0.92$--$0.93$, and NS-5 stays at chance level. The post-grokking
+collapses reported for Muon therefore appear to depend on the learning rate. The faster
+optimisers run closer to their stability limit, and a learning rate three times larger
+than the best one is enough to lose the solution.
+
+\paragraph{Final accuracy.} The flat-spectrum optimisers are faster, but their final
+accuracy is slightly lower. AdamW and normalised SGD-M end every run at $100.0\%$ test
+accuracy. Exact Muon ends at $99.8\%$ and the random spectrum at $99.6\%$, and on the other
+operations both end between $98.3\%$ and $99.7\%$. NS-5 and $\alpha=0.5$, the two
+optimisers whose tuning picked $\lambda=0.1$, level off at $97.6\%$ and $98.7\%$. Both end
+in almost complete Softmax Collapse: for $99\%$ of the training examples the float32 loss
+is exactly zero, so these examples no longer contribute any gradient. Their neurons are
+also much less single-frequency (median selectivity $0.23$ and $0.60$). This suggests that
+the clean-up phase described by \citet{nanda2023progress} stops once the training signal
+is gone. Normalised SGD-M first crosses 95\% early but repeatedly drops back below it, so
+its sustained grokking step ($7370\pm2185$) comes much later than its first crossing (790).
+
+%==============================================================================
+\FloatBarrier
+\section{Discussion}
+%==============================================================================
+\paragraph{Answer to the research question.} A flat spectrum is enough for fast grokking,
+but it is not required. The property that matters is that the step along a singular
+direction does not grow with the strength of the gradient in that direction. Flat and
+random spectra have this property and are equally fast. Spectra that follow the gradient
+($\alpha>0$) are slower, and spectra that work against it are slower still
+($\alpha=-0.5$) or fail ($\alpha=-1$, reversed). This is consistent with both papers this
+project started from. \citet{wang2026active} found that orthogonalisation is what makes
+grokking fast with Muon and that spectral-norm scaling alone does not help, and the results
+here agree.
+\citet{shumaylov2026muon} found that the exact flat geometry is not special, and random
+singular values do work just as well here. Their result does not carry over to inverted
+spectra in this setting. With $\alpha=-1$ the update is dominated by the weakest gradient
+directions, which are mostly noise once the training loss is small.
+
+\paragraph{Hypotheses and outcomes.} The two papers suggest two hypotheses. \textbf{H1}
+(from \citealp{wang2026active}): grokking gets faster steadily as the update is
+orthogonalised, that is, as $\alpha$ goes from 1 to 0. This is only roughly true.
+$\alpha\in[0.25,0.75]$ gives at most a $1.4\times$ speed-up, and the large gain appears
+only at $\alpha=0$. \textbf{H2} (from \citealp{shumaylov2026muon}): random and inverted
+spectra work as well as the flat one. This holds for the random spectrum and fails for the
+inverted one. I did not expect the Muon-style optimisers to find a different, dense
+Fourier solution. For them the usual progress measure, the Fourier sparsity of the
+embedding \citep{nanda2023progress}, never changes, so this measure is not equally useful
+for all optimisers.
+
+\paragraph{Limitations.}
+(i)~The study uses one small architecture, one prime and only algorithmic tasks, and makes
+no claim about language models. (ii)~Six spectral optimisers chose the largest learning rate in the
+grid (0.1). Going one step further (0.3, on the tuning seeds) made five of them worse, so
+0.1 is their optimum. Only $\alpha=-0.5$ improved, and it is therefore evaluated at 0.3,
+which is now the largest value tried. AdamW's best rate ($10^{-2}$) lies inside the grid.
+(iii)~For $\alpha<0$ the result depends on the floor that keeps $s^\alpha$ finite
+($10^{-3}\max_i s_i$). A larger floor would make the inverted spectrum closer to flat.
+Shumaylov et al.'s Freon computes $S^{-1}$ only approximately, which may have a similar
+effect. (iv)~Embeddings and the unembedding are trained with AdamW in every variant, which
+is standard for Muon. Updating the embedding with a spectral optimiser might change the
+Fourier picture. (v)~Accuracy is evaluated every 50 steps, so first-crossing steps have a
+resolution of 50. This is why exact Muon's $200\pm0$ has zero variance. (vi)~Some tuned
+weight decays differ between optimisers (NS-5 and $\alpha=0.5$ chose $0.1$), which
+confounds their norm and clean-up comparisons.
+
+\paragraph{Lessons.} Two methodological lessons came out of this project. The first is that the definition
+of grokking time matters. For runs that hover around the threshold, the sustained grokking
+step is close to meaningless, and choosing learning rates by it would have amounted to
+picking noise. Time-averaged accuracy gave a more stable single number. The second is that
+Muon's five Newton--Schulz steps should not be treated as equivalent to exact
+orthogonalisation. At the same $\eta=0.1$ the two perform the same with $\lambda=0.1$
+(time-averaged validation accuracy $0.967$ vs.\ $0.963$ on the tuning seeds), but NS-5 is
+clearly worse with $\lambda=1$ ($0.939$ vs.\ $0.989$). Results about Muon should therefore
+state which version was used.
+
+\paragraph{Contributions.} This is an individual project. Shreyas Sankpal did the code
+implementation and testing, the experiment design and analysis, the verification of the
+results and the report.
+
+\paragraph{Use of AI tools.} The code implementation for this project has been carried out
+with the help of Claude Code by Anthropic, an AI coding assistant. It helped with designing
+the experiments and analyses, and verifying the results. The author reviewed the code and
+the analysis, ran the unit tests in \texttt{tests/}, and takes responsibility for the
+correctness of the results.
+
+{\footnotesize
+\setlength{\bibsep}{1pt plus 0.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\clearpage
+\appendix
+\section{Hyperparameter tuning}
+\label{app:tuning}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/lr_sensitivity.png}
+  \caption{\textbf{Tuning} on the two tuning seeds (validation split): median time-averaged
+  validation accuracy against the hidden-matrix learning rate, for both weight decays.
+  Rings mark the selected $(\eta,\lambda)$ of each optimiser. AdamW's best rate lies inside
+  the grid, while the flat-spectrum optimisers approach the ceiling at the largest rates.}
+  \label{fig:lr}
+\end{figure}
+
+\paragraph{Shared hyperparameters.} Full batch; 10 linear warm-up steps; evaluation every 50
+steps and diagnostics every 250; a budget of 10k steps (15k in the weight-decay study and
+30k for the stability runs). Training stops early once every run of an ensemble has held
+$\ge99\%$ validation accuracy for 2k steps (never in the stability runs). Spectral
+optimisers: Nesterov momentum $0.95$, update RMS $0.2$, NS-5 coefficients
+$(3.4445, -4.7750, 2.0315)$, inverted-spectrum floor $10^{-3}$. AdamW (baseline and all
+non-hidden parameters): $\beta=(0.9, 0.98)$, $\epsilon=10^{-8}$, learning rate $10^{-3}$
+for embeddings, unembedding and biases. Decoupled weight decay $\lambda$ applies to all
+parameters. Seeds 0 and 1 are used for tuning and seeds 10 to 14 for evaluation (10 to 12
+in the secondary studies).
+
+\paragraph{Compute.} One laptop RTX~5080 (16\,GB), with two ensembles sharing the GPU at a
+time. A step of a 12-member ensemble takes about 26\,ms (40\,ms for the SVD-based
+variants). Runs and wall-clock time: tuning 220 runs (2.2\,h), main study 55 (0.6\,h),
+weight decay and data 108 (1.4\,h), other operations 54 (0.6\,h), stability 24 (0.6\,h)
+and the grid-edge check 12 (0.2\,h), for 473 runs and about 5.5\,h in total.
+
+\section{Implementation notes}
+\paragraph{Exact SVD.} cuSOLVER's batched SVD costs about 25\,ms per step for the six
+matrices on a laptop GPU. Instead, the code eigendecomposes the $n\times n$ Gram matrix
+$X^\top X=V\operatorname{diag}(S^2)V^\top$ in float64, with one batched call for all
+matrices and ensemble members, and recovers $U$ column by column as $Xv_i/\|Xv_i\|$. This
+keeps every column at unit norm even for tiny $s_i$. Unit tests compare the result with
+\texttt{torch.linalg.svd}.
+
+\paragraph{Ensembles.} Each configuration trains its seeds, learning rates and weight decays
+as one model with a leading ensemble dimension. Each member has its own data split,
+initialisation, learning rate and weight decay. Initial weights come from a per-seed CPU
+generator, so the same seed gives the same initial weights in every ensemble. Unit tests
+check that a member's initialisation, forward pass and optimiser step are identical to
+those of the same model on its own.
+
+\end{document}

@@ -1,0 +1,23 @@
+\begin{tabular}{lcc ccc cc}
+\toprule
+ & & & \multicolumn{3}{c}{test accuracy} & spectral & effective \\
+\cmidrule(lr){4-6}
+optimizer (hidden matrices) & $\eta$ & $\lambda$ & time-averaged & first step $\ge$95\% & speed-up vs.\ AdamW & norm at grok & \# freq. \\
+\midrule
+AdamW (baseline) & $10^{-2}$ & 1 & 0.940{\scriptsize$\pm$0.028} & 850{\scriptsize$\pm$283} & 1 & 7.4 & 2.9 \\
+\addlinespace[2pt]
+$\alpha=1$ (normalised SGD-M) & $10^{-2}$ & 1 & 0.943{\scriptsize$\pm$0.028} & 790{\scriptsize$\pm$319} & 1.1{\scriptsize\,[0.9, 1.4]} & 12.1 & 4.0 \\
+$\alpha=0.75$ & $3{\cdot}10^{-2}$ & 1 & 0.938{\scriptsize$\pm$0.010} & 940{\scriptsize$\pm$124} & 0.9{\scriptsize\,[0.6, 1.2]} & 14.9 & 4.0 \\
+$\alpha=0.5$ & $3{\cdot}10^{-2}$ & 0.1 & 0.959{\scriptsize$\pm$0.006} & 580{\scriptsize$\pm$91} & 1.4{\scriptsize\,[1.1, 1.9]}$^{*}$ & 15.3 & 6.9 \\
+$\alpha=0.25$ & $10^{-1}$ & 1 & 0.968{\scriptsize$\pm$0.002} & 660{\scriptsize$\pm$42} & 1.2{\scriptsize\,[0.8, 1.9]} & 9.8 & 9.0 \\
+$\alpha=0$ (exact Muon) & $10^{-1}$ & 1 & 0.989{\scriptsize$\pm$0.000}$^{*}$ & 200{\scriptsize$\pm$0} & 4.1{\scriptsize\,[2.8, 6.0]}$^{*}$ & 3.1 & 47.9 \\
+\addlinespace[2pt]
+Muon, Newton--Schulz-5 & $10^{-1}$ & 0.1 & 0.963{\scriptsize$\pm$0.004} & 460{\scriptsize$\pm$114} & 1.8{\scriptsize\,[1.3, 2.6]}$^{*}$ & 19.2 & none \\
+\addlinespace[2pt]
+random spectrum & $10^{-1}$ & 1 & 0.987{\scriptsize$\pm$0.000}$^{*}$ & 160{\scriptsize$\pm$22} & 5.1{\scriptsize\,[3.5, 7.5]}$^{*}$ & 3.3 & 47.4 \\
+\addlinespace[2pt]
+$\alpha=-0.5$ & $3{\cdot}10^{-1}$ & 0.1 & 0.953{\scriptsize$\pm$0.003} & 1420{\scriptsize$\pm$205} & 0.6{\scriptsize\,[0.3, 1.0]}$^{*}$ & 24.9 & none \\
+$\alpha=-1$ (inverted) & $3{\cdot}10^{-2}$ & 0.1 & 0.484{\scriptsize$\pm$0.087}$^{*}$ & 8860{\scriptsize$\pm$1476}$^{3/5}$ & 0.1{\scriptsize\,[0.1, 0.1]}$^{*}$ & 16.1 & none \\
+reversed spectrum & $10^{-1}$ & 0.1 & 0.341{\scriptsize$\pm$0.007}$^{*}$ & 10000{\scriptsize$\pm$0}$^{0/5}$ & 0.1{\scriptsize\,[0.1, 0.1]}$^{*}$ & -- & none \\
+\bottomrule
+\end{tabular}
