@@ -1,0 +1,10 @@
+# Tested with Python 3.12, torch 2.14.1+cu130 on an RTX 5080 Laptop GPU (16 GB).
+# Install the CUDA build of torch that matches your driver from https://pytorch.org first.
+torch>=2.4
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pytest>=7          # optional: python -m pytest tests -q
+jupyter>=1.0       # optional: notebooks/analysis.ipynb
+nbconvert>=7       # optional: re-execute the notebook headlessly

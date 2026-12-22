@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.tmp
+
+# model checkpoints are large and regenerable (python scripts/run_sweep.py main)
+results/**/*.pt
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.toc
+
+# local notes
+instructions.txt
+project3.pdf
